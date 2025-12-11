@@ -1,0 +1,4 @@
+.batch-tabs{display:flex;align-items:center}
+.tabs-scroll{display:flex;gap:8px;overflow:auto}
+.tab{white-space:nowrap}
+.tab-add{margin-left:8px}

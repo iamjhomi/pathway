@@ -1,38 +1,52 @@
-.App {
-  text-align: center;
+:root{
+  --accent:#2a6ef7;
+  --muted:#f4f6f8;
+  --card-bg: #fff;
+  --card-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  --border-radius: 12px;
+  --transition: 0.18s cubic-bezier(.4,0,.2,1);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+.container{max-width:1100px;margin:32px auto;padding:24px 18px;font-family:Segoe UI, Roboto, Arial;background:var(--muted);border-radius:var(--border-radius);box-shadow:var(--card-shadow);}
+h1{margin:0 0 18px;font-weight:600;letter-spacing:0.5px;color:#2a2a2a}
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+.batch-tabs{display:flex;align-items:center;margin-bottom:18px}
+.tabs-scroll{display:flex;gap:10px;overflow:auto;padding-bottom:4px}
+.tab{background:var(--card-bg);border:1px solid #e0e0e0;padding:10px 22px;border-radius:8px;cursor:pointer;transition:var(--transition);font-weight:500;box-shadow:var(--card-shadow);}
+.tab:hover{background:#f0f4ff;}
+.tab.active{background:var(--accent);color:white;border-color:var(--accent);box-shadow:0 4px 16px rgba(42,110,247,0.08);}
+.tab-add{margin-left:10px;padding:10px 16px;border-radius:8px;background:#eee;border:1px solid #ccc;font-size:20px;line-height:1;}
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
+.main{display:flex;gap:28px}
+.left-col{flex:1;background:var(--card-bg);border-radius:var(--border-radius);box-shadow:var(--card-shadow);padding:18px 16px;}
+.right-col{width:340px;background:var(--card-bg);border-radius:var(--border-radius);box-shadow:var(--card-shadow);padding:18px 16px;}
 
-.App-link {
-  color: #61dafb;
-}
+.search-filter{display:flex;align-items:center;gap:14px;margin-top:8px}
+.search-filter input{padding:10px 12px;border:1px solid #d0d0d0;border-radius:8px;width:260px;font-size:15px}
+.filter-buttons button{padding:8px 14px;border-radius:8px;border:1px solid #d0d0d0;background:transparent;margin-right:8px;font-size:15px;transition:var(--transition)}
+.filter-buttons button.active{background:var(--accent);color:white;border-color:var(--accent)}
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+.controls .right button{padding:8px 14px;border-radius:8px;border:1px solid #d0d0d0;background:#f4f6f8}
+.controls .right button:hover{background:#e0e7ff}
+
+.controls .right .save-btn{background:#eaf6ff;border-color:#cde7ff;padding:8px 12px}
+
+.student-table table{width:100%;border-collapse:collapse;background:var(--card-bg);border-radius:var(--border-radius);overflow:hidden;box-shadow:var(--card-shadow);}
+.student-table th{background:#f7f9fc;font-weight:600;padding:10px 8px;border-bottom:1px solid #e6e6e6;text-align:left;}
+.student-table td{padding:10px 8px;border-bottom:1px solid #f0f0f0;text-align:left;}
+.student-table tr:last-child td{border-bottom:none;}
+.student-table tr:hover td{background:#f0f4ff;transition:var(--transition);}
+
+.student-table select{padding:8px;border-radius:6px;border:1px solid #d0d0d0;background:transparent}
+.btn-delete{padding:6px 8px;background:#ffecec;border:1px solid #ffd0d0;border-radius:8px;cursor:pointer}
+.btn-delete:hover{background:#ffdcdc}
+
+.add-student-form .form-row{margin-bottom:14px;display:flex;flex-direction:column}
+.add-student-form label{font-size:13px;color:#2a2a2a;margin-bottom:5px;font-weight:500;}
+.add-student-form input,.add-student-form select{padding:10px;border:1px solid #d0d0d0;border-radius:6px;font-size:15px;}
+.add-student-form button{padding:10px 16px;background:var(--accent);color:white;border:none;border-radius:6px;cursor:pointer;font-weight:500;transition:var(--transition);}
+.add-student-form button:hover{background:#1746a0;}
+
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.18);display:flex;align-items:center;justify-content:center;z-index:100;}
+.modal-content{background:white;padding:24px 20px;border-radius:14px;min-width:340px;box-shadow:0 8px 32px rgba(0,0,0,0.13);}
+

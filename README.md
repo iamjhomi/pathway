@@ -29,6 +29,30 @@ Your app is ready to be deployed!
 
 See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
+## Deploying frontend to GitHub Pages and connecting to a hosted backend
+
+If you host the React frontend on GitHub Pages and your backend (Express + MySQL) on Hostinger, set the backend URL at build time so the frontend can reach it.
+
+1. Set the environment variable `REACT_APP_API_URL` to your backend base URL (for example `https://api.yourdomain.com`).
+
+Locally you can create a `.env` with:
+
+```
+REACT_APP_API_URL=https://api.your-hostinger-domain.com
+```
+
+2. Build and deploy your frontend.
+
+```
+npm run build
+npm run deploy
+```
+
+3. Ensure your Hostinger server runs the `server.js` Express app and that the database credentials are set in the Hostinger environment (do NOT commit them to GitHub).
+
+API endpoint used by the app: `POST ${REACT_APP_API_URL || ''}/api/save-batch`
+
+
 ### `npm run eject`
 
 **Note: this is a one-way operation. Once you `eject`, you can't go back!**
